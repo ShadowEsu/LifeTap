@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panic Beacon — Instant GPS SMS Alerts</title>
+  <meta name="description" content="Hardware panic button that buzzes instantly and texts your location via Twilio. Built with Arduino Uno, Raspberry Pi 3, and GPS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="#">Panic<span>Beacon</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#flow">Data flow</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">Berkeley Hackathon · Arduino + Pi</div>
+    <h1>Press once.<br /><em>Buzz instantly.</em><br />Text your location.</h1>
+    <p class="hero-lead">
+      A wearable panic button for when seconds matter. Local buzzer confirms the press
+      immediately — no waiting for GPS or WiFi. A Raspberry Pi sends an SMS with a
+      Google Maps link to your emergency contacts.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#how">See how it works</a>
+      <a class="btn btn-ghost" href="#demo">Demo message</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <strong>&lt;1s</strong>
+        <span>Buzzer response</span>
+      </div>
+      <div class="stat">
+        <strong>GPS</strong>
+        <span>GY-NEO6M module</span>
+      </div>
+      <div class="stat">
+        <strong>SMS</strong>
+        <span>Twilio alerts</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="how" class="section">
+    <p class="section-label">Architecture</p>
+    <h2>Two brains, one job</h2>
+    <p class="section-desc">
+      The Arduino handles everything that must be fast and offline. The Pi handles
+      everything that needs the internet. They're linked by a single USB cable.
+    </p>
+
+    <div class="split-cards">
+      <article class="card card-arduino">
+        <div class="card-icon">⚡</div>
+        <h3>Arduino Uno</h3>
+        <p class="card-role">Real-time, no internet</p>
+        <ul>
+          <li>Reads panic button (pin 2)</li>
+          <li>Parses GPS NMEA from GY-NEO6M</li>
+          <li>Fires buzzer on pin 8 <strong>immediately</strong></li>
+          <li>Sends <code>ALERT,lat,lon</code> over USB serial</li>
+        </ul>
+      </article>
+
+      <div class="connector" aria-hidden="true">
+        <span>USB</span>
+        <div class="connector-line"></div>
+      </div>
+
+      <article class="card card-pi">
+        <div class="card-icon">📡</div>
+        <h3>Raspberry Pi 3</h3>
+        <p class="card-role">Network &amp; messaging</p>
+        <ul>
+          <li>Listens on <code>/dev/ttyACM0</code></li>
+          <li>Parses alert lines from Arduino</li>
+          <li>Hits Twilio API over WiFi</li>
+          <li>Texts map link to emergency contacts</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="flow" class="section section-dark">
+    <p class="section-label">Sequence</p>
+    <h2>What happens when you press</h2>
+
+    <ol class="timeline">
+      <li>
+        <span class="step-num">01</span>
+        <div>
+          <h4>Button pressed</h4>
+          <p>Internal pull-up on pin 2 detects the press. Debounced so one press = one alert.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <div>
+          <h4>Buzzer sounds — right away</h4>
+          <p>2000 Hz tone for 500 ms. User gets instant feedback before GPS or network do anything.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <div>
+          <h4>GPS coordinates read</h4>
+          <p>TinyGPS++ reads the latest fix from the GY-NEO6M. No fix? Sends <code>ALERT,NOFIX</code> instead.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">04</span>
+        <div>
+          <h4>Serial line to Pi</h4>
+          <p>Arduino writes one line over USB: <code>ALERT,37.871900,-122.258500</code></p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">05</span>
+        <div>
+          <h4>SMS sent via Twilio</h4>
+          <p>Pi builds a message with a Google Maps link and texts every number on the alert list.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="hardware" class="section">
+    <p class="section-label">Wiring</p>
+    <h2>Hardware stack</h2>
+
+    <div class="hardware-grid">
+      <div class="hw-item">
+        <h4>GY-NEO6M GPS</h4>
+        <dl>
+          <dt>VCC</dt><dd>Arduino 5V</dd>
+          <dt>GND</dt><dd>Arduino GND</dd>
+          <dt>TX</dt><dd>Pin 4</dd>
+          <dt>RX</dt><dd>Pin 3</dd>
+        </dl>
+      </div>
+      <div class="hw-item">
+        <h4>Panic button</h4>
+        <dl>
+          <dt>One leg</dt><dd>Pin 2</dd>
+          <dt>Other leg</dt><dd>GND</dd>
+        </dl>
+        <p class="hw-note">No resistor — uses <code>INPUT_PULLUP</code></p>
+      </div>
+      <div class="hw-item">
+        <h4>Buzzer</h4>
+        <dl>
+          <dt>Positive</dt><dd>Pin 8</dd>
+          <dt>Negative</dt><dd>GND</dd>
+        </dl>
+      </div>
+      <div class="hw-item">
+        <h4>Pi connection</h4>
+        <dl>
+          <dt>Link</dt><dd>USB A → Uno</dd>
+          <dt>Port</dt><dd><code>/dev/ttyACM0</code></dd>
+          <dt>Baud</dt><dd>115200</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section section-demo">
+    <p class="section-label">Output</p>
+    <h2>What the text looks like</h2>
+
+    <div class="phone-mock">
+      <div class="phone-header">Messages · Twilio</div>
+      <div class="sms-bubble">
+        <p><strong>PANIC BUTTON PRESSED</strong></p>
+        <p>Location: 37.871900, -122.258500</p>
+        <p class="sms-link">maps.google.com/?q=37.8719,-122.2585</p>
+        <time>now</time>
+      </div>
+      <div class="sms-bubble sms-bubble-alt">
+        <p><strong>PANIC BUTTON PRESSED</strong></p>
+        <p>Location unavailable (no GPS fix)</p>
+        <time>now</time>
+      </div>
+    </div>
+    <p class="demo-note">30-second cooldown prevents spam if the button is pressed repeatedly.</p>
+  </section>
+
+  <section class="section section-stack">
+    <p class="section-label">Software</p>
+    <h2>Repo layout</h2>
+    <pre class="code-block"><code>aiberkhack/
+├── arduino/panic_button/panic_button.ino  <span class="comment"># button + GPS + buzzer</span>
+├── pi_listener.py                         <span class="comment"># serial → Twilio SMS</span>
+├── mock_arduino.py                        <span class="comment"># test SMS without hardware</span>
+└── test_parsing.py                        <span class="comment"># serial line unit tests</span></code></pre>
+  </section>
+
+  <footer class="footer">
+    <p>Panic Beacon · Built at Berkeley Hackathon</p>
+    <p class="footer-sub">Arduino Uno · Raspberry Pi 3 · GY-NEO6M · Twilio</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
