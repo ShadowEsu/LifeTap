@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LifeTap Website
 
-## Getting Started
+Public launch site for **LifeTap** — a hardware panic button that sends GPS coordinates via SMS on one press.
 
-First, run the development server:
+Built for Y Combinator outreach, investor demos, waitlist signups, and product documentation.
+
+## Features
+
+- Scroll-driven **Two Futures** story (with / without LifeTap)
+- Hardware prototype section with specs, blueprints, and architecture diagrams
+- Crisis stats, SMS mockup, and 911 comparison table
+- Docs hub (`/docs`) with hackathon guide, architecture, and roadmap
+- Waitlist API stub, Calendly demo booking, mobile-first nav
+
+## Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS 4**
+- **Framer Motion** + **GSAP ScrollTrigger** + **Lenis**
+- **Poppins** via `next/font`
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+lifetap_website/
+├── content/              # Markdown source for docs pages
+├── docs/                 # Internal project documentation
+├── public/images/        # Hero, prototype blueprints, OG image
+├── src/
+│   ├── app/              # Routes, layout, API, docs
+│   ├── components/
+│   │   ├── layout/       # Nav, footer, smooth scroll
+│   │   ├── sections/     # Homepage sections
+│   │   └── ui/           # Reusable UI pieces
+│   ├── constants/        # Copy, stats, image paths
+│   ├── lib/              # Utilities
+│   └── types/            # Shared TypeScript types
+└── .env.example          # Environment template
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (OG tags, sitemap) |
 
-## Deploy on Vercel
+See `.env.example` for waitlist provider placeholders (Resend, Supabase, webhook).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Waitlist API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`POST /api/waitlist` with `{ "email": "..." }` — stub ready for your email provider or database.
+
+## Docs
+
+- Live docs: `/docs` on the site
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Assets guide](./docs/ASSETS.md)
+- [Content & copy](./docs/CONTENT.md)
+- [Deployment](./docs/DEPLOYMENT.md)
+- [Roadmap](./docs/ROADMAP.md)
+
+## Deploy
+
+Recommended: [Vercel](https://vercel.com). Set `NEXT_PUBLIC_SITE_URL` in production.
+
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for full steps.
+
+## License
+
+All rights reserved — LifeTap Technologies © 2026
