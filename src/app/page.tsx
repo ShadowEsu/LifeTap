@@ -12,6 +12,7 @@ import ProblemSection from "@/components/sections/ProblemSection";
 import TwoFutures from "@/components/sections/TwoFutures";
 import TwoFuturesMobile from "@/components/sections/TwoFuturesMobile";
 import MobileBottomBar from "@/components/layout/MobileBottomBar";
+import AlertBeacon from "@/components/ui/AlertBeacon";
 import HowItWorks from "@/components/sections/HowItWorks";
 import PrototypeSection from "@/components/sections/PrototypeSection";
 import SMSMockup from "@/components/sections/SMSMockup";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <div className="mobile-page pb-safe transition-opacity duration-500" style={{ opacity: visible ? 1 : 0 }}>
         <TopBanner visible={visible} />
         <Navigation visible={visible} />
+        <AlertBeacon visible={visible} />
         <main>
           <Hero animate={visible} />
           <TickerMarquee />

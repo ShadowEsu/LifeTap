@@ -31,9 +31,9 @@ Edit site copy in **`src/constants/`** — keeps components clean.
 
 Use these consistently:
 
-- Raspberry Pi Zero 2 W + satellite GPS + Twilio SMS
+- Arduino Uno Q + satellite GPS + Twilio SMS
 - Under 10 seconds to dispatch
-- 8+ hour battery (10,000mAh power bank)
+- 8+ hour battery (10,000 mAh main power)
 - ~$80 total hardware cost
 - 95dB piezo alarm
 - No app required on sender or receiver side

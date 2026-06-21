@@ -3,7 +3,7 @@ import CountUp from "@/components/ui/CountUp";
 
 const STATS = [
   { value: 1, prefix: "<", suffix: "s", label: "To dispatch location", sub: "Under 10 seconds end-to-end" },
-  { value: 8, suffix: "+", label: "Hour battery life", sub: "10,000mAh power bank" },
+  { value: 8, suffix: "+", label: "Hour battery life", sub: "10,000 mAh main power" },
   { value: 5, suffix: "m", label: "GPS accuracy", sub: "Satellite module" },
   { value: 80, prefix: "$", label: "Total hardware cost", sub: "No monthly monitoring fees" },
 ];

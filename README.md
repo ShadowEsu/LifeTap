@@ -79,11 +79,40 @@ See `.env.example` for waitlist provider placeholders (Resend, Supabase, webhook
 - [Deployment](./docs/DEPLOYMENT.md)
 - [Roadmap](./docs/ROADMAP.md)
 
-## Deploy
+## Deploy from GitHub
 
-Recommended: [Vercel](https://vercel.com). Set `NEXT_PUBLIC_SITE_URL` in production.
+This repo is ready to host. **Recommended: Vercel** (free, built for Next.js).
 
-See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for full steps.
+1. Push this repo to GitHub (see below).
+2. Go to [vercel.com/new](https://vercel.com/new) → **Import Git Repository**.
+3. Select **LifeTap-Website** → Deploy (defaults work).
+4. In Vercel → **Settings → Environment Variables**, add:
+   ```
+   NEXT_PUBLIC_SITE_URL=https://your-domain.vercel.app
+   ```
+5. Redeploy. Your site is live.
+
+GitHub Actions runs `npm run build` on every push to `main` so broken builds are caught before deploy.
+
+**Note:** GitHub Pages alone does not support this app (Next.js API routes + server features). Use Vercel, Netlify, or any Node.js host.
+
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for custom domains and waitlist setup.
+
+## Push to GitHub
+
+```bash
+gh auth login
+./scripts/publish-github.sh
+```
+
+Or manually:
+
+```bash
+git remote add origin git@github.com:YOUR_USERNAME/LifeTap-Website.git
+git push -u origin main
+```
+
+## Deploy (other hosts)
 
 ## License
 

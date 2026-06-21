@@ -11,6 +11,7 @@
   --hl-yellow: #ffdd33;
   --hl-pink: #f5c4cc;
   --hl-green: #d4edba;
+  --hl-red: #fecaca;
   --hl-lavender: #dac3df;
   --hl-amber: rgba(226, 123, 60, 0.28);
 
@@ -134,11 +135,23 @@ input, select, textarea {
   50% { transform: translateY(-8px); }
 }
 
+@keyframes alert-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); }
+}
+
+@keyframes alert-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
 .animate-sonar-ping { animation: sonar-ping 4s ease-out infinite; }
 .animate-button-glow { animation: button-glow 3.2s ease-in-out infinite; }
 .animate-loader-pulse { animation: loader-pulse 1.4s ease-in-out infinite; }
 .animate-ticker { animation: ticker-scroll 32s linear infinite; }
 .animate-float-y { animation: float-y 5s ease-in-out infinite; }
+.animate-alert-blink { animation: alert-blink 1.1s ease-in-out infinite; }
+.animate-alert-ping { animation: alert-ping 1.1s ease-out infinite; }
 
 .scroll-anchor {
   scroll-margin-top: 7.5rem;

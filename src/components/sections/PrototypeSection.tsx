@@ -19,7 +19,7 @@ import { IMAGES } from "@/constants/images";
 const GALLERY = [
   {
     src: IMAGES.prototype.systemBlueprint,
-    alt: "LifeTap system blueprint with Arduino, GPS, TP4056, and MT3608",
+    alt: "LifeTap system blueprint with Arduino Uno Q, GPS, and TP4056",
     label: "System blueprint",
   },
   {
@@ -29,7 +29,7 @@ const GALLERY = [
   },
   {
     src: IMAGES.prototype.componentDimensions,
-    alt: "Component dimension grid — Arduino, GPS, MOSFET, charger modules",
+    alt: "Component dimension grid — Arduino Uno Q, GPS, MOSFET, charger modules",
     label: "Component specs",
   },
 ] as const;
@@ -59,8 +59,9 @@ export default function PrototypeSection() {
             ]}
           />
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-cream/45">
-            Satellite GPS, Twilio SMS, and AI-powered emergency classification. One press triggers the
-            buzzer, locks coordinates, and texts every contact with a Google Maps link — under 10 seconds.
+            Arduino Uno Q at 5V, satellite GPS on a MOSFET switch, and a 10,000 mAh main power bank.
+            One press triggers the buzzer, locks coordinates, and texts every contact with a Google Maps
+            link — under 10 seconds.
           </p>
         </ScrollReveal>
 
@@ -88,7 +89,7 @@ export default function PrototypeSection() {
                 <p className="mt-1 text-sm text-cream/45">From the LifeTap hackathon package — exact specs.</p>
               </div>
               <p className="text-xs font-medium text-[var(--hl-yellow)]">
-                Charge the USB power bank via USB-C
+                Charge the 10,000 mAh main power bank via USB-C
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -174,10 +175,10 @@ export default function PrototypeSection() {
             <div className="rounded-lg border border-white/[0.08] bg-[#0a1528] p-6">
               <h3 className="text-sm font-semibold text-cream">How it connects</h3>
               <p className="mt-3 text-sm leading-relaxed text-cream/45">
-                Power flows from the 10,000mAh USB bank through MT3608 to 3.3V logic. TP4056 handles charge
-                cycling while the Arduino reads GPIO 4, fires the buzzer on GPIO 17 through a 2N2222, and
-                wakes GPS via MOSFET when the alert sequence starts. Twilio sends SMS with a Google Maps
-                link — no app on the recipient side.
+                The 10,000 mAh bank is the main power source — 5V straight into the Arduino Uno Q.
+                TP4056 handles recharging the bank while the Uno reads D4 for the button, fires the
+                buzzer on D8 through a 2N2222, and wakes GPS via MOSFET when the alert sequence starts.
+                Twilio sends SMS with a Google Maps link — no app on the recipient side.
               </p>
               <a
                 href={CALENDLY_URL}

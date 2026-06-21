@@ -2,9 +2,14 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const COMPONENTS = [
   {
-    name: "Raspberry Pi Zero 2 W",
-    detail: "Main controller · WiFi + Bluetooth built-in",
+    name: "Arduino Uno Q",
+    detail: "Main controller · 5V from 10,000 mAh main power",
     color: "#E27B3C",
+  },
+  {
+    name: "10,000 mAh main power",
+    detail: "Primary 5V supply · USB-C rechargeable",
+    color: "#4DB88A",
   },
   {
     name: "Satellite GPS Module",
@@ -13,25 +18,20 @@ const COMPONENTS = [
   },
   {
     name: "Emergency Button",
-    detail: "GPIO 4 · large easy-press trigger",
+    detail: "D4 · large easy-press trigger",
     color: "#E27B3C",
   },
   {
     name: "Piezo Buzzer",
-    detail: "GPIO 17 · 85–100dB audio feedback",
+    detail: "D8 · 95dB audio feedback",
     color: "#E27B3C",
   },
   {
     name: "Status LEDs",
-    detail: "Green ready · Red emergency active",
+    detail: "D12 green · D13 red",
     color: "#4DB88A",
   },
-  {
-    name: "10,000mAh Power Bank",
-    detail: "8–12 hour battery · TP4056 managed",
-    color: "#4DB88A",
-  },
-];
+] as const;
 
 function BlueprintVisual() {
   return (
@@ -48,7 +48,7 @@ function BlueprintVisual() {
 
         {/* Pi board */}
         <rect x="140" y="110" width="80" height="60" rx="3" fill="rgba(59,130,246,0.08)" stroke="#3B82F6" strokeWidth="1" />
-        <text x="180" y="145" textAnchor="middle" fill="rgba(59,130,246,0.8)" fontSize="8" fontFamily="monospace">Pi Zero 2W</text>
+        <text x="180" y="145" textAnchor="middle" fill="rgba(59,130,246,0.8)" fontSize="8" fontFamily="monospace">Uno Q</text>
 
         {/* GPS */}
         <rect x="250" y="115" width="40" height="25" rx="2" fill="none" stroke="#3B82F6" strokeWidth="1" />

@@ -11,7 +11,7 @@ export const DOC_PAGES = [
     image: "/images/prototype/system-blueprint.png",
     highlights: ["$80 BOM", "Twilio SMS", "Satellite GPS", "8+ hr battery"],
     summary:
-      "Step-by-step guide for the field prototype: Raspberry Pi Zero 2 W, GPS module, emergency button, buzzer, and Python + Twilio pipeline that sends coordinates on one press.",
+      "Step-by-step guide for the field prototype: Arduino Uno Q, 10,000 mAh main power, GPS module, emergency button, buzzer, and Twilio pipeline that sends coordinates on one press.",
   },
   {
     slug: "architecture",

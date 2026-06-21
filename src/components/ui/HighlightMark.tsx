@@ -2,12 +2,13 @@
 
 import { motion } from "framer-motion";
 
-export type HighlightColor = "pink" | "yellow" | "green" | "lavender" | "amber";
+export type HighlightColor = "pink" | "yellow" | "green" | "red" | "lavender" | "amber";
 
 const COLORS: Record<HighlightColor, string> = {
   pink: "var(--hl-pink)",
   yellow: "var(--hl-yellow)",
   green: "var(--hl-green)",
+  red: "var(--hl-red)",
   lavender: "var(--hl-lavender)",
   amber: "var(--hl-amber)",
 };

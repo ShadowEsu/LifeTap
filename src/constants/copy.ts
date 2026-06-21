@@ -44,14 +44,14 @@ export const WAITLIST_PERKS = [
 export const DEVICE_SPECS = [
   { label: "Enclosure", value: "80 × 60 × 25 mm", note: "ABS plastic + aluminum · IP67 target" },
   { label: "Weight", value: "120 g", note: "Fully assembled unit" },
-  { label: "Power bank", value: "10,000 mAh · 5V", note: "USB-C rechargeable" },
-  { label: "Logic rail", value: "3.3V via MT3608", note: "Boost from 5V bank" },
+  { label: "Main power", value: "10,000 mAh · 5V", note: "Primary supply · USB-C rechargeable" },
+  { label: "Controller", value: "Arduino Uno Q", note: "5V logic · fed directly from main power" },
   { label: "GPS", value: "5 m accuracy", note: "GPS + GLONASS · 3.2 m tested avg" },
-  { label: "Runtime", value: "8–12 hours", note: "12 hr continuous in field tests" },
+  { label: "Runtime", value: "8–12 hours", note: "12 hr continuous on full 10,000 mAh charge" },
   { label: "Response", value: "<10 seconds", note: "Press to SMS dispatch" },
   { label: "SMS delivery", value: "7.3 s avg", note: "Twilio to all contacts" },
   { label: "Alerts per charge", value: "500+", note: "Full GPS + SMS cycles" },
-  { label: "Charger module", value: "25 × 18 × 3 mm", note: "TP4056 · 1A CC/CV · ~4 hr full charge" },
+  { label: "Charge time", value: "~4 hours", note: "USB-C into 10,000 mAh bank · TP4056 1A" },
   { label: "Alarm", value: "95 dB", note: "Piezo buzzer · NPN transistor drive" },
   { label: "BOM cost", value: "$80", note: "Per unit · 99.95% uptime in testing" },
 ] as const;
@@ -91,8 +91,12 @@ export const SOFTWARE_FEATURES = [
 
 export const HARDWARE_COMPONENTS = [
   {
-    name: "Arduino Pro Mini 3.3V",
-    detail: "Main controller · low power · GPIO 4 button · GPIO 17 buzzer",
+    name: "Arduino Uno Q",
+    detail: "Main controller · 5V from main power · D4 button · D8 buzzer",
+  },
+  {
+    name: "10,000 mAh main power",
+    detail: "Primary 5V supply · USB-C charge · 8–12 hr active runtime",
   },
   {
     name: "GY-NEO6M GPS",
@@ -103,43 +107,33 @@ export const HARDWARE_COMPONENTS = [
     detail: "10KΩ pull-up · 0.1μF debounce · 2N2222 transistor · 95 dB piezo",
   },
   {
-    name: "TP4056 charger",
-    detail: "1A CC/CV · 25×18×3 mm · overcharge & short-circuit protection",
-  },
-  {
-    name: "MT3608 boost + 10,000mAh bank",
-    detail: "5V → 3.3V logic rail · 8–12 hr active · USB-C charge input",
+    name: "TP4056 charger module",
+    detail: "1A CC/CV · 25×18×3 mm · recharges the 10,000 mAh bank",
   },
   {
     name: "Status LEDs",
-    detail: "GPIO 27 green · GPIO 22 red · 330Ω current limit",
+    detail: "D12 green · D13 red · 330Ω current limit",
   },
 ] as const;
 
 export const POWER_DIAGRAM = `                    ┌─────────────────┐
                     │   10000mAh      │
-                    │   POWER BANK    │
+                    │   MAIN POWER    │
                     │   (5V OUTPUT)   │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │   MT3608 BOOST  │
-                    │   (5V → 3.3V)   │
                     └────────┬────────┘
                              │
               ┌──────────────┼──────────────┐
               │              │              │
     ┌─────────▼────────┐    │    ┌─────────▼────────┐
-    │  ARDUINO PRO     │    │    │  TP4056 CHARGER  │
-    │  MINI 3.3V       │    │    │  (BATTERY MGMT)  │
+    │  ARDUINO UNO Q   │    │    │  TP4056 CHARGER  │
+    │  (5V LOGIC)      │    │    │  (RECHARGE BANK) │
     └─────────┬────────┘    │    └──────────────────┘
-              │             │
-              │             │
-    ┌─────────▼────────┐    │
-    │  GPS MODULE      │    │
-    │  (VIA MOSFET)    │    │
-    └──────────────────┘    │
-                           │
+              │
+    ┌─────────▼────────┐
+    │  GPS MODULE      │
+    │  (VIA MOSFET)    │
+    └──────────────────┘
+              │
               ┌────────────▼────────────┐
               │   BUTTON & BUZZER       │
               │   (VIA TRANSISTOR)      │
@@ -198,7 +192,7 @@ export const ASSEMBLY_BLUEPRINT = `┌──────────────
 │    │              └─────────────────┘                    │     │
 │    │    ⚡ GREEN LED ●    ● RED LED ⚡                   │     │
 │    │    ┌─────────────────────────────────────┐          │     │
-│    │    │  ARDUINO PRO MINI + GPS MODULE      │          │     │
+│    │    │  ARDUINO UNO Q + GPS MODULE       │          │     │
 │    │    │  ┌─────────────────────┐            │          │     │
 │    │    │  │  SATELLITE ANTENNA  │            │          │     │
 │    │    │  └─────────────────────┘            │          │     │
@@ -222,15 +216,15 @@ export const CIRCUIT_DIAGRAM = `┌───────────────
 │              └──[ GND ]─────┴── GND                             │
 │                                                                 │
 │    BUTTON INPUT SECTION                                        │
-│    GPIO 4 ────[ 10KΩ ]───┬──[ BUTTON ]─── GND                   │
+│    D4 ────────[ 10KΩ ]───┬──[ BUTTON ]─── GND                   │
 │                         └──[ 0.1μF ]─── GND                     │
 │                                                                 │
 │    LED OUTPUT SECTION                                          │
-│    GPIO 27 ───[ 330Ω ]───[ GREEN LED ]─── GND                   │
-│    GPIO 22 ───[ 330Ω ]───[ RED LED ]─── GND                     │
+│    D12 ───[ 330Ω ]───[ GREEN LED ]─── GND                       │
+│    D13 ───[ 330Ω ]───[ RED LED ]─── GND                         │
 │                                                                 │
 │    BUZZER OUTPUT SECTION                                       │
-│    GPIO 17 ───[ 100Ω ]───┬──[ BUZZER ]─── GND                   │
+│    D8 ────[ 100Ω ]───┬──[ BUZZER ]─── GND                       │
 │                         └──[ NPN TRANSISTOR ]                   │
 │                                                                 │
 │    GPS MODULE SECTION                                          │
@@ -256,11 +250,9 @@ export const ALERT_FLOW_DIAGRAM = `┌──────────────
 │ Outcome: Help arrives in minutes         │
 └─────────────────────────────────────────┘`;
 
-export const CHARGING_SPECS = `Charging circuit (TP4056):
-  · 1A CC/CV charge with auto cutoff
-  · LED charge indicators
-  · Overcharge, overcurrent, short-circuit protection
-  · IN+ IN- BAT+ BAT- connections
+export const CHARGING_SPECS = `Main power — 10,000 mAh USB bank:
+  · Primary 5V supply for Arduino Uno Q + GPS + peripherals
+  · USB-C recharge · ~4 hr full charge via TP4056 (1A CC/CV)
+  · LED charge indicators · overcharge & short-circuit protection
 
-Dimensions: 25mm × 18mm × 3mm
-Input: 5V USB-C · Output: 4.2V max · ~4 hr full charge`;
+TP4056 module: 25mm × 18mm × 3mm`;
