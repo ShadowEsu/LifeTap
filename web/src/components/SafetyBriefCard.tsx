@@ -20,7 +20,11 @@ export function SafetyBriefCard({ loading, brief }: Props) {
       <div className="flex items-center px-4 py-3.5 border-b border-lt-border">
         <h3 className="text-[13px] font-semibold">AI Safety Brief</h3>
         <span className="lt-label ml-auto">
-          {brief.ai_enhanced ? "gemini · live" : "local baseline"}
+          {brief.ai_enhanced
+            ? `${brief.ai_provider ?? "gemini"} · live`
+            : brief.ai_provider
+              ? `${brief.ai_provider} · brief`
+              : "local baseline"}
         </span>
       </div>
       <div className="p-4">

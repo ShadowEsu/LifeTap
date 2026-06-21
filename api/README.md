@@ -18,7 +18,11 @@ TWILIO_AUTH_TOKEN=
 TWILIO_PHONE_NUMBER=
 EMERGENCY_CONTACTS=
 
-# AI summaries (The Token Company + OpenAI)
+# Gemini (preferred — get key at https://aistudio.google.com/apikey)
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash-lite
+
+# OpenAI fallback (requires TTC compression key)
 OPENAI_API_KEY=
 TTC_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
@@ -27,8 +31,11 @@ OPENAI_MODEL=gpt-4o-mini
 ## Run
 
 ```bash
-# from repo root
-uvicorn api.server:app --reload --host 0.0.0.0 --port 8000
+# from repo root (recommended — uses python3.11)
+./scripts/start_api.sh
+
+# or manually
+python3.11 -m uvicorn api.server:app --reload --host 127.0.0.1 --port 8000
 ```
 
 ## Endpoints

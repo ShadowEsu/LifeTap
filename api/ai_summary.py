@@ -10,7 +10,7 @@ from typing import Any, Optional
 import httpx
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 TTC_API_KEY = os.environ.get("TTC_API_KEY", "")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
@@ -121,7 +121,7 @@ Contextual alert score: {panic_probability}/100
 
 Tone: reassuring, actionable, like a trusted lifeline app."""
 
-    return _llm_generate(prompt, max_tokens=220, temperature=0.6)
+    return _llm_generate(prompt, max_tokens=512, temperature=0.6)
 
 
 def assess_risk_with_ai(
@@ -156,7 +156,7 @@ Respond ONLY with JSON:
 
 Be conservative — most urban areas during daytime should score 15-35 unless clear threats nearby."""
 
-    text = _llm_generate(prompt, max_tokens=280, temperature=0.3)
+    text = _llm_generate(prompt, max_tokens=512, temperature=0.3)
     if not text:
         return None
 

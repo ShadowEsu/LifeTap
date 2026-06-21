@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { db } from "../db";
 import { bootstrapDashboard } from "../lib/dashboardInit";
-import { loadSafetyBrief } from "../lib/briefService";
+import { loadSafetyBrief, clearBriefCache } from "../lib/briefService";
 import { type PlaceResult } from "../lib/nominatim";
 import { useAppStore } from "../store/appStore";
 import { fetchDashboardMetrics } from "../components/MetricCards";
@@ -45,6 +45,17 @@ export function DashboardPage() {
     return () => window.removeEventListener("lifetap-db-updated", fn);
   }, []);
 
+  const refreshBrief = async () => {
+    await clearBriefCache();
+    setBriefLoading(true);
+    try {
+      setBrief(await loadSafetyBrief(geo.lat, geo.lng, geo.city));
+      setRiskPings(await db.risk_pings.toArray());
+    } finally {
+      setBriefLoading(false);
+    }
+  };
+
   const onDestination = async (place: PlaceResult) => {
     setGeo({ lat: place.lat, lng: place.lng, city: place.label.split(",")[0], lastSync: new Date().toISOString() });
     await db.route_history.add({
@@ -84,8 +95,17 @@ export function DashboardPage() {
             <span>/</span>
             <span className="text-lt-text">Dashboard</span>
           </div>
-          <div className="ml-auto w-full max-w-xs hidden sm:block">
-            <SearchBar onSelect={onDestination} />
+          <div className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={refreshBrief}
+              className="hidden sm:inline-flex text-xs font-mono text-lt-dim border border-lt-border rounded-md px-2 py-1 hover:bg-lt-panel2"
+            >
+              Refresh AI
+            </button>
+            <div className="w-full max-w-xs hidden sm:block">
+              <SearchBar onSelect={onDestination} />
+            </div>
           </div>
         </header>
 

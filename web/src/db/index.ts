@@ -55,6 +55,7 @@ export type BriefCache = {
   risk_factors?: { key: string; value: string }[];
   top_concerns?: string[];
   ai_enhanced?: boolean;
+  ai_provider?: string;
   headlines: string[];
   weather_hazard: string;
   ai_summary: string;

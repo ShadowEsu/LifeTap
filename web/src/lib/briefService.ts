@@ -28,6 +28,10 @@ async function syncApiEvents(lat: number, lng: number, events: Record<string, un
   }
 }
 
+export async function clearBriefCache() {
+  await db.briefs.clear();
+}
+
 export async function loadSafetyBrief(lat: number, lng: number, label: string): Promise<BriefCache> {
   const geohash = geohashKey(lat, lng);
   const cached = await db.briefs.get(geohash);
@@ -43,6 +47,7 @@ export async function loadSafetyBrief(lat: number, lng: number, label: string): 
   let ai_summary = `Conditions near ${label}. Stay aware of your surroundings.`;
   let top_concerns: string[] = [];
   let ai_enhanced = false;
+  let ai_provider: string | undefined;
 
   try {
     const [briefRes, riskRes] = await Promise.all([
@@ -70,6 +75,7 @@ export async function loadSafetyBrief(lat: number, lng: number, label: string): 
       }
       if (data.top_concerns?.length) top_concerns = data.top_concerns;
       ai_enhanced = Boolean(data.ai_enhanced);
+      if (data.ai_provider) ai_provider = data.ai_provider;
     }
   } catch {
     /* local baseline */
@@ -89,6 +95,7 @@ export async function loadSafetyBrief(lat: number, lng: number, label: string): 
     risk_factors: assessment.factors,
     top_concerns,
     ai_enhanced,
+    ai_provider,
     headlines,
     weather_hazard: weatherHazard,
     ai_summary,
