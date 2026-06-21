@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>LifeTap — App Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #030508;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: #f4f6fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+    .banner {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .banner h1 { font-size: 1.5rem; font-weight: 800; }
+    .banner h1 span { color: #ff4757; }
+    .banner p { color: #949eb5; font-size: 0.9rem; margin-top: 6px; }
+    .banner a { color: #2dd4bf; font-size: 0.85rem; }
+
+    /* Phone frame */
+    .phone {
+      width: min(390px, 100%);
+      height: 844px;
+      background: #06080c;
+      border-radius: 44px;
+      border: 3px solid #1c2230;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 28px;
+      background: #000;
+      border-radius: 0 0 18px 18px;
+      z-index: 10;
+    }
+
+    /* Screens */
+    .screen { display: none; flex: 1; flex-direction: column; animation: fade 0.35s ease; }
+    .screen.active { display: flex; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Login */
+    .login-bg {
+      flex: 1;
+      background: linear-gradient(160deg, #0a0e18, #06080c 50%, #120810);
+      padding: 56px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(40px); }
+    .orb1 { width: 200px; height: 200px; background: rgba(255,71,87,0.15); top: -40px; right: -30px; }
+    .orb2 { width: 160px; height: 160px; background: rgba(45,212,191,0.1); bottom: 80px; left: -30px; }
+    .logo-mark {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: rgba(255,71,87,0.12); border: 1px solid rgba(255,71,87,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin: 0 auto 16px;
+    }
+    .logo-text { text-align: center; font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+    .logo-text span { color: #ff4757; }
+    .tagline { text-align: center; color: #949eb5; margin: 8px 0 32px; font-size: 0.95rem; }
+    .glass {
+      background: rgba(20,24,32,0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .btn-primary {
+      width: 100%; padding: 16px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #ff6b7a, #ff4757);
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-demo {
+      width: 100%; padding: 14px; border: 1px solid rgba(45,212,191,0.4);
+      border-radius: 14px; background: rgba(45,212,191,0.1);
+      color: #2dd4bf; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+
+    /* Map screen */
+    .map-screen { flex: 1; position: relative; background: #0a1628; }
+    .map-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(45,212,191,0.08), transparent 40%),
+        linear-gradient(180deg, #0d1525, #06080c);
+    }
+    .map-lines {
+      position: absolute; inset: 0; opacity: 0.15;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-dot {
+      position: absolute; top: 42%; left: 48%;
+      width: 16px; height: 16px; background: #2dd4bf;
+      border: 3px solid #fff; border-radius: 50%;
+      box-shadow: 0 0 0 8px rgba(45,212,191,0.25);
+    }
+    .top-ui { position: relative; z-index: 2; padding: 48px 16px 0; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { font-size: 1.25rem; font-weight: 800; }
+    .brand span { color: #ff4757; }
+    .live-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.35);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: #2dd4bf;
+    }
+    .live-dot { width: 6px; height: 6px; background: #2dd4bf; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .search {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(16,20,28,0.8); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+      padding: 14px 16px; color: #6b7389; font-size: 0.95rem;
+    }
+
+    .bottom-sheet {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: #06080c; border-radius: 28px 28px 0 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 16px 24px; z-index: 3;
+      box-shadow: 0 -20px 60px rgba(0,0,0,0.5);
+    }
+    .handle { width: 36px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: 0 auto 12px; }
+    .brief-card {
+      background: rgba(20,24,32,0.9); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    }
+    .eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #2dd4bf; }
+    .loc { font-size: 1rem; font-weight: 700; margin: 4px 0 12px; }
+    .meter-track {
+      height: 10px; border-radius: 999px; background: linear-gradient(90deg, #34d399, #2dd4bf, #fbbf24, #ff4757);
+      position: relative; margin-bottom: 8px;
+    }
+    .meter-mask { position: absolute; right: 0; top: 0; bottom: 0; width: 62%; background: #1c2230; border-radius: 0 999px 999px 0; }
+    .meter-label { font-size: 0.8rem; color: #949eb5; }
+    .panic-btn {
+      width: 100%; padding: 18px; border: none; border-radius: 22px;
+      background: linear-gradient(135deg, #ff6b7a, #ff4757, #e63946);
+      color: #fff; font-weight: 800; font-size: 1.15rem;
+      box-shadow: 0 0 30px rgba(255,71,87,0.45);
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .panic-btn small { display: block; font-size: 0.7rem; font-weight: 500; opacity: 0.9; margin-top: 2px; }
+    .panic-btn.holding::after {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+      background: rgba(0,0,0,0.25); animation: hold 1.5s linear forwards;
+    }
+    @keyframes hold { from { width: 0; } to { width: 100%; } }
+
+    /* Tab bar */
+    .tabs {
+      display: flex; background: #0a0d12; border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 8px 0 20px;
+    }
+    .tab {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; color: #6b7389; font-size: 0.65rem; font-weight: 600;
+      cursor: pointer; padding: 6px;
+    }
+    .tab.active { color: #ff4757; }
+    .tab svg { width: 22px; height: 22px; }
+
+    /* Contacts screen */
+    .list-screen { flex: 1; background: linear-gradient(180deg, #0a0e18, #06080c); padding: 48px 16px 16px; overflow-y: auto; }
+    .contact-card {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(20,24,32,0.9); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 14px; margin-top: 10px;
+    }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: rgba(45,212,191,0.15); color: #2dd4bf;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>Life<span>Tap</span> — UI Preview</h1>
+    <p>Interactive app mockup · <a href="index.html">← Back to dashboard</a></p>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+
+    <!-- LOGIN -->
+    <div class="screen active" id="screen-login">
+      <div class="login-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="logo-mark">⛑</div>
+        <div class="logo-text">Life<span>Tap</span></div>
+        <p class="tagline">Your lifeline when seconds matter</p>
+        <div class="glass">
+          <button class="btn-primary" onclick="showScreen('map')">Preview app — demo mode</button>
+          <button class="btn-demo" onclick="showScreen('map')">Skip to map →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="screen" id="screen-map">
+      <div class="map-screen">
+        <div class="map-bg"></div>
+        <div class="map-lines"></div>
+        <div class="map-dot"></div>
+        <div class="top-ui">
+          <div class="brand-row">
+            <div class="brand">Life<span>Tap</span></div>
+            <div class="live-pill"><span class="live-dot"></span> Live</div>
+          </div>
+          <div class="search">🔍 Where are you headed?</div>
+        </div>
+        <div class="bottom-sheet">
+          <div class="handle"></div>
+          <div class="brief-card">
+            <div class="eyebrow">Live area</div>
+            <div class="loc">Berkeley, CA</div>
+            <div class="meter-track"><div class="meter-mask"></div></div>
+            <div class="meter-label">Safety index: <strong style="color:#fbbf24">38%</strong> — Moderate, stay aware</div>
+          </div>
+          <button class="panic-btn" id="panic" onmousedown="startHold()" onmouseup="endHold()" ontouchstart="startHold()" ontouchend="endHold()">
+            ⛑ LifeTap
+            <small>Hold 1.5s · emergency alert</small>
+          </button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" onclick="showScreen('map')">Map</button>
+        <button class="tab" onclick="showScreen('contacts')">Contacts</button>
+        <button class="tab" onclick="showScreen('login')">Login</button>
+      </nav>
+    </div>
+
+    <!-- CONTACTS -->
+    <div class="screen" id="screen-contacts">
+      <div class="list-screen">
+        <div class="brand" style="font-size:1.1rem;margin-bottom:16px">Emergency network</div>
+        <div class="glass" style="padding:16px">
+          <div style="font-size:0.85rem;color:#949eb5">Contacts receive SMS on LifeTap alert</div>
+        </div>
+        <div class="contact-card"><div class="avatar">M</div><div><strong>Mom</strong><br><span style="color:#949eb5;font-size:0.85rem">+1 (555) 010-0001</span></div></div>
+        <div class="contact-card"><div class="avatar">A</div><div><strong>Alex</strong><br><span style="color:#949eb5;font-size:0.85rem">+1 (555) 010-0002</span></div></div>
+      </div>
+      <nav class="tabs">
+        <button class="tab" onclick="showScreen('map')">Map</button>
+        <button class="tab active" onclick="showScreen('contacts')">Contacts</button>
+        <button class="tab" onclick="showScreen('login')">Login</button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+    }
+    let holdTimer;
+    function startHold() {
+      const btn = document.getElementById('panic');
+      btn.classList.add('holding');
+      holdTimer = setTimeout(() => {
+        btn.textContent = '✓ Alert sent';
+        btn.style.background = '#34d399';
+        setTimeout(() => {
+          btn.innerHTML = '⛑ LifeTap<small>Hold 1.5s · emergency alert</small>';
+          btn.style.background = '';
+          btn.classList.remove('holding');
+        }, 2000);
+      }, 1500);
+    }
+    function endHold() {
+      clearTimeout(holdTimer);
+      document.getElementById('panic').classList.remove('holding');
+    }
+  </script>
+</body>
+</html>

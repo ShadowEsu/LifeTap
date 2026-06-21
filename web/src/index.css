@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-lt-bg text-lt-text font-sans text-sm antialiased overflow-hidden;
+}
+
+.lt-card {
+  @apply bg-lt-panel border border-lt-border rounded-xl overflow-hidden shadow-card;
+}
+
+.lt-label {
+  @apply font-mono text-[10px] uppercase tracking-wider text-lt-faint;
+}
+
+.lt-kpi {
+  @apply bg-lt-panel border border-lt-border rounded-[10px] p-3.5;
+}
+
+.user-pin {
+  background: transparent;
+  border: none;
+}
+
+.pulse-pin {
+  width: 14px;
+  height: 14px;
+  background: #00d68f;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(0, 214, 143, 0.25);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #f0f0f0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}

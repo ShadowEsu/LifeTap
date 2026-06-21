@@ -1,0 +1,90 @@
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-val { display: block; font-size: 1.75rem; font-weight: 800; color: var(--blue); letter-spacing: -0.03em; }
+.stat-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+.arch-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.arch-card h2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.flow-col { flex: 1; min-width: 160px; }
+
+.flow-box {
+  padding: 1rem;
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.flow-box.hw { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue); }
+.flow-box.app { background: var(--green-soft); border-color: #a7f3d0; color: var(--green); }
+
+.flow-hub {
+  padding: 0.65rem 1rem;
+  background: var(--red-soft);
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.int-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.int-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+
+.int-card h3 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+.int-role { font-size: 0.75rem; color: var(--blue); font-weight: 600; display: block; margin-bottom: 0.5rem; }
+.int-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}

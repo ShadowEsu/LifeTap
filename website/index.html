@@ -2,210 +2,287 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panic Beacon — Instant GPS SMS Alerts</title>
-  <meta name="description" content="Hardware panic button that buzzes instantly and texts your location via Twilio. Built with Arduino Uno, Raspberry Pi 3, and GPS." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LifeTap — Platform Dashboard</title>
+  <meta name="description" content="LifeTap personal safety platform — hardware, mobile app, AI stack." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <nav class="nav">
-    <a class="logo" href="#">Panic<span>Beacon</span></a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#flow">Data flow</a>
-    </div>
-  </nav>
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="mesh mesh-1"></div>
+    <div class="mesh mesh-2"></div>
+    <div class="mesh mesh-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
 
-  <header class="hero">
-    <div class="hero-badge">Berkeley Hackathon · Arduino + Pi</div>
-    <h1>Press once.<br /><em>Buzz instantly.</em><br />Text your location.</h1>
-    <p class="hero-lead">
-      A wearable panic button for when seconds matter. Local buzzer confirms the press
-      immediately — no waiting for GPS or WiFi. A Raspberry Pi sends an SMS with a
-      Google Maps link to your emergency contacts.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#how">See how it works</a>
-      <a class="btn btn-ghost" href="#demo">Demo message</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <strong>&lt;1s</strong>
-        <span>Buzzer response</span>
+  <div class="mobile-header">
+    <a class="brand" href="#overview">
+      <span class="brand-icon">⛑</span>
+      <span>Life<span class="accent">Tap</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-sidebar" href="#overview">
+        <span class="brand-icon">⛑</span>
+        <span>Life<span class="accent">Tap</span></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active"><span class="nav-dot"></span> Overview</a>
+        <a href="#hardware" class="nav-item"><span class="nav-dot"></span> Hardware</a>
+        <a href="#app" class="nav-item"><span class="nav-dot"></span> Mobile App</a>
+        <a href="#integration" class="nav-item"><span class="nav-dot"></span> Pipeline</a>
+        <a href="#stack" class="nav-item"><span class="nav-dot"></span> Tech Stack</a>
+        <a href="#folders" class="nav-item"><span class="nav-dot"></span> Repo Map</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="preview.html" class="sidebar-cta">
+          <span>Launch app preview</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <p class="sidebar-meta">Berkeley Hackathon 2026</p>
       </div>
-      <div class="stat">
-        <strong>GPS</strong>
-        <span>GY-NEO6M module</span>
-      </div>
-      <div class="stat">
-        <strong>SMS</strong>
-        <span>Twilio alerts</span>
-      </div>
-    </div>
-  </header>
+    </aside>
 
-  <section id="how" class="section">
-    <p class="section-label">Architecture</p>
-    <h2>Two brains, one job</h2>
-    <p class="section-desc">
-      The Arduino handles everything that must be fast and offline. The Pi handles
-      everything that needs the internet. They're linked by a single USB cable.
-    </p>
-
-    <div class="split-cards">
-      <article class="card card-arduino">
-        <div class="card-icon">⚡</div>
-        <h3>Arduino Uno</h3>
-        <p class="card-role">Real-time, no internet</p>
-        <ul>
-          <li>Reads panic button (pin 2)</li>
-          <li>Parses GPS NMEA from GY-NEO6M</li>
-          <li>Fires buzzer on pin 8 <strong>immediately</strong></li>
-          <li>Sends <code>ALERT,lat,lon</code> over USB serial</li>
-        </ul>
-      </article>
-
-      <div class="connector" aria-hidden="true">
-        <span>USB</span>
-        <div class="connector-line"></div>
-      </div>
-
-      <article class="card card-pi">
-        <div class="card-icon">📡</div>
-        <h3>Raspberry Pi 3</h3>
-        <p class="card-role">Network &amp; messaging</p>
-        <ul>
-          <li>Listens on <code>/dev/ttyACM0</code></li>
-          <li>Parses alert lines from Arduino</li>
-          <li>Hits Twilio API over WiFi</li>
-          <li>Texts map link to emergency contacts</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="flow" class="section section-dark">
-    <p class="section-label">Sequence</p>
-    <h2>What happens when you press</h2>
-
-    <ol class="timeline">
-      <li>
-        <span class="step-num">01</span>
-        <div>
-          <h4>Button pressed</h4>
-          <p>Internal pull-up on pin 2 detects the press. Debounced so one press = one alert.</p>
+    <main class="main">
+      <!-- Hero -->
+      <header id="overview" class="hero reveal">
+        <div class="hero-content">
+          <div class="hero-badge anim-fade-up">
+            <span class="pulse-dot"></span>
+            System online · Demo ready
+          </div>
+          <h1 class="anim-fade-up delay-1">
+            Your lifeline<br />
+            <span class="gradient-text">when seconds matter</span>
+          </h1>
+          <p class="hero-sub anim-fade-up delay-2">
+            Hardware panic device + AI-powered mobile app. Unified alerts via Twilio,
+            traced in Arize Phoenix, compressed with The Token Company.
+          </p>
+          <div class="hero-actions anim-fade-up delay-3">
+            <a href="preview.html" class="btn btn-primary btn-glow">
+              <span>Open app preview</span>
+            </a>
+            <a href="#stack" class="btn btn-ghost">Explore tech stack</a>
+          </div>
         </div>
-      </li>
-      <li>
-        <span class="step-num">02</span>
-        <div>
-          <h4>Buzzer sounds — right away</h4>
-          <p>2000 Hz tone for 500 ms. User gets instant feedback before GPS or network do anything.</p>
+        <div class="hero-visual anim-fade-up delay-4">
+          <div class="orbit-card">
+            <div class="orbit-ring"></div>
+            <div class="orbit-core">
+              <span class="orbit-label">LifeTap</span>
+              <span class="orbit-sub">&lt;1s alert</span>
+            </div>
+            <div class="orbit-sat sat-1">Arduino</div>
+            <div class="orbit-sat sat-2">Arize</div>
+            <div class="orbit-sat sat-3">Twilio</div>
+            <div class="orbit-sat sat-4">OpenAI</div>
+          </div>
         </div>
-      </li>
-      <li>
-        <span class="step-num">03</span>
-        <div>
-          <h4>GPS coordinates read</h4>
-          <p>TinyGPS++ reads the latest fix from the GY-NEO6M. No fix? Sends <code>ALERT,NOFIX</code> instead.</p>
+      </header>
+
+      <!-- Partners -->
+      <section class="partner-strip reveal">
+        <span class="partner-label">Stack</span>
+        <div class="partner-track">
+          <span class="partner-chip arize">Arize Phoenix</span>
+          <span class="partner-chip ttc">The Token Co.</span>
+          <span class="partner-chip openai">OpenAI</span>
+          <span class="partner-chip twilio">Twilio</span>
+          <span class="partner-chip supabase">Supabase</span>
+          <span class="partner-chip maps">Google Maps</span>
+          <span class="partner-chip hw">Arduino · Pi</span>
         </div>
-      </li>
-      <li>
-        <span class="step-num">04</span>
-        <div>
-          <h4>Serial line to Pi</h4>
-          <p>Arduino writes one line over USB: <code>ALERT,37.871900,-122.258500</code></p>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-grid reveal">
+        <article class="stat-card glass hover-lift">
+          <p class="stat-label">Latency</p>
+          <p class="stat-value" data-count="1">&lt;1s</p>
+          <p class="stat-desc">Buzzer before GPS or network</p>
+        </article>
+        <article class="stat-card glass hover-lift">
+          <p class="stat-label">Channels</p>
+          <p class="stat-value">2</p>
+          <p class="stat-desc">Hardware + in-app LifeTap</p>
+        </article>
+        <article class="stat-card glass hover-lift">
+          <p class="stat-label">Integrations</p>
+          <p class="stat-value">7</p>
+          <p class="stat-desc">Full AI + alert pipeline</p>
+        </article>
+        <article class="stat-card glass hover-lift highlight">
+          <p class="stat-label">Observability</p>
+          <p class="stat-value grad-sm">Arize</p>
+          <p class="stat-desc">Every LLM call traced</p>
+        </article>
+      </section>
+
+      <!-- Architecture -->
+      <section class="panel glass reveal">
+        <div class="panel-head">
+          <span class="section-label">Architecture</span>
+          <h2>Two paths, one network</h2>
+          <p>Hardware and app converge on the same emergency contacts</p>
         </div>
-      </li>
-      <li>
-        <span class="step-num">05</span>
-        <div>
-          <h4>SMS sent via Twilio</h4>
-          <p>Pi builds a message with a Google Maps link and texts every number on the alert list.</p>
+        <div class="flow-diagram">
+          <div class="flow-col">
+            <div class="flow-box hw hover-lift"><span class="flow-tag">hardware/</span><strong>Arduino Uno</strong><small>Button · GPS · Buzzer</small></div>
+            <div class="flow-arrow anim-pulse">↓ USB serial</div>
+            <div class="flow-box hw hover-lift"><strong>Raspberry Pi 3</strong><small>pi_listener.py</small></div>
+          </div>
+          <div class="flow-merge">
+            <div class="merge-hub anim-glow"><strong>Twilio</strong><small>SMS + Maps link</small></div>
+          </div>
+          <div class="flow-col">
+            <div class="flow-box app hover-lift"><span class="flow-tag">app/</span><strong>LifeTap Mobile</strong><small>Maps · Safety Brief</small></div>
+            <div class="flow-arrow anim-pulse">↓ HTTPS</div>
+            <div class="flow-box app hover-lift"><strong>api/server.py</strong><small>AI · Arize · TTC</small></div>
+          </div>
         </div>
-      </li>
-    </ol>
-  </section>
+      </section>
 
-  <section id="hardware" class="section">
-    <p class="section-label">Wiring</p>
-    <h2>Hardware stack</h2>
+      <div class="two-col">
+        <section id="hardware" class="panel glass reveal">
+          <div class="panel-head">
+            <span class="panel-badge hw-badge">hardware/</span>
+            <h2>Physical device</h2>
+            <p>Local sensors, instant buzzer, USB to Pi</p>
+          </div>
+          <ul class="feature-list">
+            <li><span class="fi">⚡</span><div><strong>Instant buzzer</strong><small>Pin 8 — no network wait</small></div></li>
+            <li><span class="fi">📍</span><div><strong>GPS module</strong><small>GY-NEO6M → lat/lon</small></div></li>
+            <li><span class="fi">📟</span><div><strong>Serial out</strong><small><code>EMERGENCY:lat,lon</code></small></div></li>
+          </ul>
+          <div class="code-block"><code>hardware/firmware/mayday/mayday.ino</code><code>hardware/pi_listener.py</code></div>
+        </section>
 
-    <div class="hardware-grid">
-      <div class="hw-item">
-        <h4>GY-NEO6M GPS</h4>
-        <dl>
-          <dt>VCC</dt><dd>Arduino 5V</dd>
-          <dt>GND</dt><dd>Arduino GND</dd>
-          <dt>TX</dt><dd>Pin 4</dd>
-          <dt>RX</dt><dd>Pin 3</dd>
-        </dl>
+        <section id="app" class="panel glass reveal">
+          <div class="panel-head">
+            <span class="panel-badge app-badge">app/</span>
+            <h2>Mobile lifeline</h2>
+            <p>Maps, AI briefs, hold-to-alert</p>
+          </div>
+          <div class="app-preview-embed">
+            <iframe src="preview.html" title="LifeTap preview" loading="lazy"></iframe>
+          </div>
+          <a href="preview.html" class="btn btn-ghost full">Full-screen preview →</a>
+        </section>
       </div>
-      <div class="hw-item">
-        <h4>Panic button</h4>
-        <dl>
-          <dt>One leg</dt><dd>Pin 2</dd>
-          <dt>Other leg</dt><dd>GND</dd>
-        </dl>
-        <p class="hw-note">No resistor — uses <code>INPUT_PULLUP</code></p>
-      </div>
-      <div class="hw-item">
-        <h4>Buzzer</h4>
-        <dl>
-          <dt>Positive</dt><dd>Pin 8</dd>
-          <dt>Negative</dt><dd>GND</dd>
-        </dl>
-      </div>
-      <div class="hw-item">
-        <h4>Pi connection</h4>
-        <dl>
-          <dt>Link</dt><dd>USB A → Uno</dd>
-          <dt>Port</dt><dd><code>/dev/ttyACM0</code></dd>
-          <dt>Baud</dt><dd>115200</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
 
-  <section id="demo" class="section section-demo">
-    <p class="section-label">Output</p>
-    <h2>What the text looks like</h2>
+      <section id="integration" class="panel glass reveal">
+        <div class="panel-head">
+          <span class="section-label">Pipeline</span>
+          <h2>Alert flow</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal-child"><span class="tl-num">01</span><div><h4>Trigger</h4><p>Button press or LifeTap hold</p></div></div>
+          <div class="tl-item reveal-child"><span class="tl-num">02</span><div><h4>Locate</h4><p>GPS module or phone GPS</p></div></div>
+          <div class="tl-item reveal-child"><span class="tl-num">03</span><div><h4>Route</h4><p><code>pi_listener.py</code> or <code>api/server.py</code></p></div></div>
+          <div class="tl-item reveal-child"><span class="tl-num">04</span><div><h4>AI brief</h4><p>OpenAI + TTC → traced in Arize</p></div></div>
+          <div class="tl-item reveal-child"><span class="tl-num">05</span><div><h4>Deliver</h4><p>Twilio SMS with map link</p></div></div>
+        </div>
+      </section>
 
-    <div class="phone-mock">
-      <div class="phone-header">Messages · Twilio</div>
-      <div class="sms-bubble">
-        <p><strong>PANIC BUTTON PRESSED</strong></p>
-        <p>Location: 37.871900, -122.258500</p>
-        <p class="sms-link">maps.google.com/?q=37.8719,-122.2585</p>
-        <time>now</time>
-      </div>
-      <div class="sms-bubble sms-bubble-alt">
-        <p><strong>PANIC BUTTON PRESSED</strong></p>
-        <p>Location unavailable (no GPS fix)</p>
-        <time>now</time>
-      </div>
-    </div>
-    <p class="demo-note">30-second cooldown prevents spam if the button is pressed repeatedly.</p>
-  </section>
+      <section id="stack" class="panel glass stack-panel reveal">
+        <div class="panel-head">
+          <span class="section-label">Integrations</span>
+          <h2>How we use each tool</h2>
+          <p>Real code paths — not just logos</p>
+        </div>
 
-  <section class="section section-stack">
-    <p class="section-label">Software</p>
-    <h2>Repo layout</h2>
-    <pre class="code-block"><code>aiberkhack/
-├── arduino/panic_button/panic_button.ino  <span class="comment"># button + GPS + buzzer</span>
-├── pi_listener.py                         <span class="comment"># serial → Twilio SMS</span>
-├── mock_arduino.py                        <span class="comment"># test SMS without hardware</span>
-└── test_parsing.py                        <span class="comment"># serial line unit tests</span></code></pre>
-  </section>
+        <div class="pipeline-scroll">
+          <div class="pipeline-visual">
+            <div class="pipe-node">App</div><span class="pipe-arrow">→</span>
+            <div class="pipe-node">API</div><span class="pipe-arrow">→</span>
+            <div class="pipe-node ttc-node">TTC</div><span class="pipe-arrow">→</span>
+            <div class="pipe-node openai-node">OpenAI</div><span class="pipe-arrow">→</span>
+            <div class="pipe-node arize-node">Arize</div>
+          </div>
+        </div>
 
-  <footer class="footer">
-    <p>Panic Beacon · Built at Berkeley Hackathon</p>
-    <p class="footer-sub">Arduino Uno · Raspberry Pi 3 · GY-NEO6M · Twilio</p>
-  </footer>
+        <div class="integration-grid">
+          <article class="int-card int-arize glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">🔭</span><div><h3>Arize Phoenix</h3><p class="int-role">LLM observability</p></div></div>
+            <p class="int-desc">Auto-traces every OpenAI call. Open Phoenix UI to show judges prompts, latency, tokens live.</p>
+            <pre class="code-pre"><code><span class="cm"># api/arize_tracing.py</span>
+<span class="kw">from</span> phoenix.otel <span class="kw">import</span> register
+OpenAIInstrumentor().instrument()</code></pre>
+            <p class="int-run">→ <code>bash scripts/start_phoenix.sh</code> · <strong>localhost:6006</strong></p>
+          </article>
+
+          <article class="int-card int-ttc glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">⚡</span><div><h3>The Token Company</h3><p class="int-role">Compression</p></div></div>
+            <p class="int-desc">Wraps OpenAI client — compresses safety prompts, same quality, fewer tokens.</p>
+            <pre class="code-pre"><code>client = with_compression(
+  OpenAI(api_key=KEY),
+  compression_api_key=TTC_KEY,
+)</code></pre>
+          </article>
+
+          <article class="int-card int-openai glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">🧠</span><div><h3>OpenAI</h3><p class="int-role">Safety intel</p></div></div>
+            <p class="int-desc">Generates "What to expect" from crime, hazards, and news data.</p>
+            <pre class="code-pre"><code>POST /api/safety-summary
+{ "label", "crime_score", "news", ... }</code></pre>
+          </article>
+
+          <article class="int-card int-twilio glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">📱</span><div><h3>Twilio</h3><p class="int-role">Emergency SMS</p></div></div>
+            <p class="int-desc">Hardware + app paths both SMS contacts with GPS + Google Maps link.</p>
+            <pre class="code-pre"><code>client.messages.create(
+  body=alert, from_=NUM, to=contact
+)</code></pre>
+          </article>
+
+          <article class="int-card int-supabase glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">🗄️</span><div><h3>Supabase</h3><p class="int-role">Auth + data</p></div></div>
+            <p class="int-desc">Emergency contacts, alert logs, row-level security.</p>
+            <pre class="code-pre"><code>emergency_contacts · alert_logs
+source: 'hardware' | 'app'</code></pre>
+          </article>
+
+          <article class="int-card int-maps glass hover-lift reveal-child">
+            <div class="int-header"><span class="int-logo">🗺️</span><div><h3>Google Maps</h3><p class="int-role">Navigation</p></div></div>
+            <p class="int-desc">Live map, geocoding, map links in every SMS alert.</p>
+            <pre class="code-pre"><code>maps.google.com/?q={lat},{lng}</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="folders" class="panel glass reveal">
+        <div class="panel-head">
+          <span class="section-label">Repository</span>
+          <h2>Demo folders</h2>
+        </div>
+        <div class="folder-grid">
+          <a class="folder-card hw glass hover-lift" href="#hardware"><span class="folder-icon">🔧</span><h3>hardware/</h3><p>Arduino + Pi</p></a>
+          <a class="folder-card app glass hover-lift" href="preview.html"><span class="folder-icon">📱</span><h3>app/</h3><p>Expo mobile</p></a>
+          <a class="folder-card web glass hover-lift" href="#overview"><span class="folder-icon">🌐</span><h3>website/</h3><p>This dashboard</p></a>
+          <a class="folder-card api glass hover-lift" href="#stack"><span class="folder-icon">⚙️</span><h3>api/</h3><p>AI + alerts</p></a>
+        </div>
+      </section>
+
+      <footer class="footer reveal">
+        <p>LifeTap · Berkeley Hackathon 2026</p>
+        <div class="footer-links">
+          <a href="preview.html">App preview</a>
+          <a href="#stack">Tech stack</a>
+        </div>
+      </footer>
+    </main>
+  </div>
 
   <script src="main.js"></script>
 </body>

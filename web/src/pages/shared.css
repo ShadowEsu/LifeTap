@@ -1,0 +1,20 @@
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.page {
+  padding: 1.5rem 1.75rem 2rem;
+  max-width: 960px;
+}
+
+@media (max-width: 768px) {
+  .page { padding: 1rem; }
+}
